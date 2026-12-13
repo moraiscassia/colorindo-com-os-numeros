@@ -1,0 +1,2 @@
+configurarInicio();
+configurarModais();

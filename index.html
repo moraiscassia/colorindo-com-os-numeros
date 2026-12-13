@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colorindo com os Números · ExpPC</title>
+    <link rel="icon" type="image/svg+xml" href="assets/n-colorido.svg">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <a class="pular-conteudo" href="#app">Ir para a atividade</a>
+    <header class="navbar-site">
+        <div class="navbar-container">
+            <div class="navbar-marca">
+                <img src="assets/logo-ufpel.png" alt="UFPel" class="nav-logo-ufpel" width="36" height="36">
+                <span class="nav-divisor" aria-hidden="true"></span>
+                <img src="Logo-400x283.png" alt="ExpPC - Explorando o Pensamento Computacional desde o Ensino Fundamental" class="nav-logo-exppc" width="60" height="42">
+                <div class="nav-textos">
+                    <span class="nav-sigla">ExpPC</span>
+                    <span class="nav-subtexto">Explorando o Pensamento Computacional desde o Ensino Fundamental</span>
+                </div>
+            </div>
+            <nav class="navbar-acoes" aria-label="Informações da atividade">
+                <button class="btn-nav" type="button" data-abre-modal="regras">Como jogar</button>
+                <button class="btn-nav" type="button" data-abre-modal="sobre">Sobre</button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="app" tabindex="-1">
+        <header class="abertura">
+            <div class="convite">
+                <div>
+                    <h1>Colorindo <span>com os Números</span></h1>
+                    <p>Descubra como letras e números podem virar desenhos!</p>
+                    <div class="acoes-inicio">
+                        <button id="botao-comecar" type="button">Começar atividade</button>
+                        <button type="button" data-abre-modal="fases">Escolher uma fase</button>
+                    </div>
+                </div>
+                <div class="ilustracao-inicio">
+                    <img src="assets/gatinho.svg" width="318" height="242" alt="Gatinho feito de pixels">
+                    <div class="exemplo-inicio">
+                        <div role="img" aria-label="Dois pixels brancos, três pretos e três brancos">
+                            <span>B</span><span>B</span><span>P</span><span>P</span><span>P</span><span>B</span><span>B</span><span>B</span>
+                        </div>
+                        <code>B2 P3 B3</code>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section class="fases-inicio" aria-labelledby="titulo-percurso">
+            <h2 id="titulo-percurso">As cinco fases</h2>
+            <ol class="percurso" aria-label="Etapas da atividade">
+                <li><strong>1</strong> Imagem para código</li>
+                <li><strong>2</strong> Código para imagem</li>
+                <li><strong>3</strong> Imagem colorida para código</li>
+                <li><strong>4</strong> Código colorido para imagem</li>
+                <li><strong>5</strong> Avaliação</li>
+            </ol>
+        </section>
+        <noscript><p>Ative o JavaScript no navegador para realizar a atividade.</p></noscript>
+    </main>
+
+    <footer class="rodape-site">
+        <div class="rodape-container">
+            <p><strong>ExpPC</strong> · Explorando o Pensamento Computacional desde o Ensino Fundamental</p>
+            <p class="rodape-subtexto">Universidade Federal de Pelotas · Centro de Desenvolvimento Tecnológico</p>
+        </div>
+    </footer>
+
+    <dialog id="modal-regras" class="modal-dialog" aria-labelledby="titulo-regras">
+        <div class="modal-conteudo">
+            <header class="modal-cabecalho">
+                <h2 id="titulo-regras">Como jogar</h2>
+                <button class="btn-fechar-modal" type="button" data-fecha-modal aria-label="Fechar regras" title="Fechar">&#215;</button>
+            </header>
+            <div class="modal-corpo">
+                <section class="guia-regras">
+                    <h3>Regras das Fases 1 a 4</h3>
+                    <ol class="passos-regras">
+                        <li><strong>Leia uma linha por vez.</strong> Comece no alto, à esquerda, e siga para a direita.</li>
+                        <li><strong>Conte os pixels da mesma cor que estão juntos.</strong> Conte os brancos também! Oito pixels brancos seguidos formam o bloco <code>B8</code>.</li>
+                        <li><strong>Confira sua resposta.</strong> Selecione <b>Verificar</b>. Você tem até cinco tentativas por tarefa. Se ainda não colocou nenhum bloco nem pintou nada, não perde uma tentativa.</li>
+                    </ol>
+                    <div class="exemplo-inicio">
+                        <div role="img" aria-label="Dois pixels brancos, três pretos e três brancos">
+                            <span>B</span><span>B</span><span>P</span><span>P</span><span>P</span><span>B</span><span>B</span><span>B</span>
+                        </div>
+                        <code>B2 P3 B3</code>
+                    </div>
+                    <h4>Letras e cores</h4>
+                    <ul class="cores-regras">
+                        <li><span class="amostra-cor pixel-branco" aria-hidden="true"></span><b>B</b> branco</li>
+                        <li><span class="amostra-cor pixel-preto" aria-hidden="true"></span><b>P</b> preto</li>
+                        <li><span class="amostra-cor pixel-azul" aria-hidden="true"></span><b>Z</b> azul</li>
+                        <li><span class="amostra-cor pixel-verde" aria-hidden="true"></span><b>V</b> verde</li>
+                        <li><span class="amostra-cor pixel-marrom" aria-hidden="true"></span><b>M</b> marrom</li>
+                        <li><span class="amostra-cor pixel-amarelo" aria-hidden="true"></span><b>A</b> amarelo</li>
+                        <li><span class="amostra-cor pixel-vermelho" aria-hidden="true"></span><b>R</b> vermelho</li>
+                    </ul>
+                </section>
+                <div class="ajuda-fases">
+                    <details>
+                        <summary>Fases 1 e 3 · Da imagem para o código</summary>
+                        <p>Escolha a cor e a quantidade de pixels de cada bloco, de 1 a 8. Adicione quantos blocos precisar. Quando terminar, selecione <b>Próxima linha</b>.</p>
+                    </details>
+                    <details>
+                        <summary>Fases 2 e 4 · Do código para a imagem</summary>
+                        <p>Leia cada sequência e pinte a linha correspondente. Na Fase 4, selecione o número da linha para destacá-la.</p>
+                    </details>
+                    <details>
+                        <summary>Fase 5 · Avaliação final</summary>
+                        <p>Responda às cinco questões. Separe os blocos com espaços e use <b>Questão anterior</b> para revisar. A correção aparece ao selecionar <b>Finalizar avaliação</b>.</p>
+                    </details>
+                    <details>
+                        <summary>Como pintar pelo teclado</summary>
+                        <p>Use o teclado para desenhar sua inicial na Fase 1 e para pintar nas Fases 2, 4 e 5.</p>
+                        <ol class="passos-regras ajuda-teclado">
+                            <li>Aperte <kbd>Tab</kbd> até aparecer uma borda em um quadradinho do desenho.</li>
+                            <li>Use as setas <span aria-hidden="true">← ↑ ↓ →</span> para escolher o quadradinho que quer pintar.</li>
+                            <li>Aperte <kbd>Enter</kbd> ou a barra de <kbd>Espaço</kbd> para pintar. No desenho da sua inicial, aperte de novo para apagar.</li>
+                        </ol>
+                        <p>Para sair do desenho, aperte <kbd>Tab</kbd> mais uma vez.</p>
+                    </details>
+                </div>
+            </div>
+            <footer class="modal-rodape"><button class="botao-principal" type="button" data-fecha-modal>Entendi</button></footer>
+        </div>
+    </dialog>
+
+    <dialog id="modal-sobre" class="modal-dialog" aria-labelledby="titulo-sobre">
+        <div class="modal-conteudo">
+            <header class="modal-cabecalho">
+                <h2 id="titulo-sobre">Sobre o projeto</h2>
+                <button class="btn-fechar-modal" type="button" data-fecha-modal aria-label="Fechar informações" title="Fechar">&#215;</button>
+            </header>
+            <div class="modal-corpo">
+                <section class="sobre-jogo">
+                    <h3>Colorindo com os Números</h3>
+                    <p>Como um computador guarda um desenho? Uma pista está nos quadradinhos que formam a imagem. Cada um deles se chama <strong>pixel</strong>.</p>
+                    <p>Aqui você vai usar letras e números para descrever desenhos e descobrir que imagem aparece quando segue um código. Primeiro, em preto e branco. Depois, com mais cores!</p>
+                    <p>Na quinta fase, você vai testar o que aprendeu em cinco desafios.</p>
+                </section>
+                <section>
+                    <h3>Quem fez o jogo?</h3>
+                    <dl class="equipe-jogo">
+                        <dt>Desenvolvimento</dt><dd>Cássia da Silva Morais</dd>
+                        <dt>Orientação</dt><dd>Prof. Dr. Marilton Sanchotene de Aguiar</dd>
+                        <dt>Instituição</dt><dd>Universidade Federal de Pelotas</dd>
+                        <dt>Unidade</dt><dd>Centro de Desenvolvimento Tecnológico</dd>
+                    </dl>
+                </section>
+                <section class="sobre-origem">
+                    <h3>De onde veio a ideia?</h3>
+                    <p>O jogo se inspira nas cinco tarefas e na folha de avaliação da Atividade 2 do ExpPC, de 2014. Alguns exercícios foram adaptados para esta versão digital.</p>
+                    <a href="https://wp.ufpel.edu.br/pensamentocomputacional/colorindo-com-os-numeros/" target="_blank" rel="noopener noreferrer" aria-description="Abre em nova aba">Ver o plano de ensino <span aria-hidden="true">↗</span></a>
+                    <a href="https://wp.ufpel.edu.br/pensamentocomputacional/pt/" target="_blank" rel="noopener noreferrer" aria-description="Abre em nova aba">Conhecer o ExpPC <span aria-hidden="true">↗</span></a>
+                </section>
+            </div>
+            <footer class="modal-rodape"><button class="botao-secundario" type="button" data-fecha-modal>Fechar</button></footer>
+        </div>
+    </dialog>
+
+    <dialog id="modal-fases" class="modal-dialog" aria-labelledby="titulo-modal-fases">
+        <div class="modal-conteudo">
+            <header class="modal-cabecalho">
+                <h2 id="titulo-modal-fases">Escolher uma fase</h2>
+                <button class="btn-fechar-modal" type="button" data-fecha-modal aria-label="Fechar fases" title="Fechar">&times;</button>
+            </header>
+            <p class="texto-modal-fases">Escolha uma fase para começar ou jogar de novo.</p>
+            <div class="botoes-fases">
+                <button class="botao-secundario" type="button" data-iniciar-fase="1">Fase 1<span>Imagem para código</span></button>
+                <button class="botao-secundario" type="button" data-iniciar-fase="2">Fase 2<span>Código para imagem</span></button>
+                <button class="botao-secundario" type="button" data-iniciar-fase="3">Fase 3<span>Imagem colorida para código</span></button>
+                <button class="botao-secundario" type="button" data-iniciar-fase="4">Fase 4<span>Código colorido para imagem</span></button>
+                <button class="botao-secundario" type="button" data-iniciar-fase="5">Fase 5<span>Avaliação</span></button>
+            </div>
+        </div>
+    </dialog>
+    <script src="js/exercises.js"></script>
+    <script src="js/shared.js"></script>
+    <script src="js/interface.js"></script>
+    <script src="js/phase1.js"></script>
+    <script src="js/phase2.js"></script>
+    <script src="js/phase3.js"></script>
+    <script src="js/phase4.js"></script>
+    <script src="js/phase5.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
