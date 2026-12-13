@@ -314,11 +314,19 @@ function alternarPixelInicial(evento) {
 }
 
 function mostrarConclusaoFase1() {
+    const grade = estadosFase1[1].grade;
+    const linha = grade.findIndex(cores => cores.includes("P"));
     app.innerHTML = `
-        <section class="tela-inicial" aria-labelledby="titulo-conclusao-fase1">
+        <section class="tela-inicial fim-primeira" aria-labelledby="titulo-conclusao-fase1">
             <p class="projeto">Fase 1 concluída</p>
             <h1 id="titulo-conclusao-fase1">Da imagem ao código</h1>
             <p class="apresentacao">Você escreveu o código dos desenhos. Agora vai usar um código para pintar uma imagem!</p>
+            ${linha < 0 ? "" : `
+                <div class="painel-exemplo-linha">
+                    <h2 class="titulo-bloco">Linha ${linha + 1} da sua inicial</h2>
+                    ${criarPreviaLinha(grade[linha])}
+                    <div class="legenda-exemplo-codigo"><code>${converterLinhaEmSequencia(grade[linha])}</code></div>
+                </div>`}
             <div class="acoes-principais">
                 <button id="botao-iniciar-fase2" class="botao-principal" type="button">Iniciar Fase 2</button>
                 <button id="botao-rever-fase1" class="botao-secundario" type="button">Rever minha inicial</button>

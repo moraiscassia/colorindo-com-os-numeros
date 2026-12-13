@@ -546,8 +546,6 @@ body { font-size: 1.0625rem; }
     text-decoration: underline;
 }
 #sequencias-fase4 button[aria-pressed="true"] { font-weight: bold; }
-.grade-fase1-numerada .pixel.linha-incorreta,
-.grade-fase1-numerada.grade-editavel .pixel.linha-incorreta:hover { box-shadow: inset 0 0 0 2px var(--vermelho); }
 .numero-grade.linha-selecionada { background: var(--azul-principal); color: white; }
 .conteudo-alinhado .lista-respostas,
 .conteudo-alinhado .lista-sequencias { margin: 0; gap: 1px; }
@@ -572,11 +570,26 @@ body { font-size: 1.0625rem; }
 .conteudo-alinhado .numero-resposta { text-align: center; font-weight: 700; }
 .conteudo-alinhado .botao-editar { min-height: 0; height: 100%; padding: 0 2px; }
 .conteudo-alinhado .resposta-linha.linha-incorreta,
-.conteudo-alinhado .lista-sequencias li.linha-incorreta { background: var(--vermelho-fundo); box-shadow: inset 3px 0 0 var(--vermelho); }
-.conteudo-alinhado .resposta-linha.linha-incorreta > span,
-.conteudo-alinhado .resposta-linha.linha-incorreta code,
-.conteudo-alinhado .lista-sequencias li.linha-incorreta > span,
-.conteudo-alinhado .lista-sequencias li.linha-incorreta code { color: var(--vermelho); }
+.conteudo-alinhado .lista-sequencias li.linha-incorreta {
+    background: #fff9f2;
+    box-shadow: inset 3px 0 #ab5b19;
+}
+.lista-sequencias li.linha-incorreta { position: relative; }
+.lista-sequencias li.linha-incorreta::before {
+    content: "!";
+    position: absolute;
+    left: -5px;
+    width: 12px;
+    line-height: 16px;
+    text-align: center;
+    border-radius: 6px;
+    color: white;
+    background: #904314;
+    font-weight: bold;
+}
+.grade-fase1-numerada .numero-grade:has(+ .pixel.linha-incorreta) {
+    box-shadow: inset 3px 0 #ab5b19;
+}
 .sinal-linha { text-align: center; font-weight: 800; }
 .linha-incorreta .sinal-linha { color: var(--vermelho); }
 .linha-correta .sinal-linha { color: var(--verde); }
@@ -934,3 +947,20 @@ h1 .destaque-titulo { font-style: normal; color: #a72b66; }
     .fim-pratica .acoes-principais .botao-principal { flex-basis: 100%; }
     .fim-pratica .acoes-principais .botao-secundario { flex: 1 1 auto; padding-inline: 10px; }
 }
+
+.acoes-exercicio .botao-principal:disabled {
+    background: #edf1f5;
+    border-color: #bac6d1;
+    color: #526075;
+    box-shadow: none;
+    opacity: 1;
+}
+.fim-primeira .painel-exemplo-linha { margin-block: 24px; }
+.resultados-avaliacao summary {
+    color: #49348c;
+    cursor: pointer;
+    font-weight: 600;
+    padding-block: 10px;
+}
+.resultados-avaliacao details p { margin: 0 0 8px; }
+.avaliacao-fase5 input[readonly] { background: #eef3f5; }

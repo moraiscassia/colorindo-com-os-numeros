@@ -6,39 +6,11 @@ const estadosFase2 = exerciciosFase2.map((exercicio) => criarEstadoFase2(exercic
 function mostrarIntroducaoFase2() {
     app.innerHTML = `
         <section class="tela-inicial" aria-labelledby="titulo-fase2">
-            <div class="indicadores-progresso" aria-label="Progresso">
-                <span>Fase 2 de 5</span>
-                <span>3 tarefas</span>
-            </div>
-
+            <p class="projeto">Fase 2 de 5 · Código para imagem</p>
             <h1 id="titulo-fase2">Da sequência para a imagem</h1>
-
-            <p class="apresentacao">
-                Leia o código de cada linha e pinte a grade. Cada letra
-                indica a cor e cada número informa quantos pixels seguidos
-                devem ser usados.
-            </p>            ${criarCartaoAprendizagem("O que você vai descobrir", "Um código também pode criar um desenho", "Agora você fará o caminho contrário: o código é como uma receita de desenho. Siga cada passo para revelar a imagem escondida.")}
-
-
-            <div class="painel-exemplo-linha">
-                <h2 class="titulo-bloco">Exemplo de leitura do código:</h2>
-                <div class="legenda-exemplo-codigo">
-                    <code>B2 P3 B3</code>
-                    <span>2 brancos + 3 pretos + 3 brancos = 8 pixels pintados</span>
-                </div>
-                <div class="barra-pixels-exemplo" aria-label="Exemplo: 2 brancos, 3 pretos e 3 brancos">
-                    <span class="pixel-amostra pixel-branco">B</span>
-                    <span class="pixel-amostra pixel-branco">B</span>
-                    <span class="pixel-amostra pixel-preto">P</span>
-                    <span class="pixel-amostra pixel-preto">P</span>
-                    <span class="pixel-amostra pixel-preto">P</span>
-                    <span class="pixel-amostra pixel-branco">B</span>
-                    <span class="pixel-amostra pixel-branco">B</span>
-                    <span class="pixel-amostra pixel-branco">B</span>
-                </div>
-            </div>
-
-            <div class="acoes-exercicio">
+            <p class="apresentacao">Leia o código de cada linha. A letra mostra a cor e o número diz quantos quadradinhos pintar.</p>
+            ${criarExemploLinha()}
+            <div class="acoes-principais">
                 <button
                     id="botao-voltar-conclusao-fase1"
                     class="botao-secundario"
