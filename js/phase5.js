@@ -237,7 +237,7 @@ function mostrarResultadoFase5() {
     const dicas = [
         "Leia cada linha da esquerda para a direita e conte também os pixels brancos.",
         "Cada bloco informa uma cor e quantos pixels seguidos devem receber essa cor.",
-        "Aqui conferimos se o código representa o desenho que você criou; não avaliamos a aparência do desenho.",
+        "O que conta é se o código combina com o seu desenho.",
         "Entre as opções, 4096 pixels permitem representar mais detalhes da mesma foto.",
         "A imagem tem 10 linhas e 5 colunas: 10 × 5 = 50 pixels, contando todas as cores."
     ];
@@ -245,8 +245,8 @@ function mostrarResultadoFase5() {
         <h1 id="titulo-resultado-fase5">Confira suas respostas</h1><p class="apresentacao">${acertos} de 5 questões com resposta correta.</p>
         <ol class="resultados-avaliacao">${estadoFase5.resultados.map((resultado, indice) => `<li class="${resultado.correta ? "correta" : "revisar"}"><h2>Questão ${indice + 1}: ${resultado.correta ? "✓ Correta" : "Revisar"}</h2>
             <p>${resultado.texto}.</p>${resultado.linhas ? `<p>${resultado.linhas.filter(Boolean).length} de ${resultado.linhas.length} linhas correspondem à imagem.</p>` : ""}
-            <p>${dicas[indice]}</p><button type="button" class="botao-secundario" data-rever-questao-fase5="${indice}">Ver minha resposta da questão ${indice + 1}</button></li>`).join("")}</ol>
-        <p class="contagem-pixels">Este resultado se refere às respostas desta avaliação.</p>
+            <p>${dicas[indice]}</p><button type="button" class="botao-secundario" data-rever-questao-fase5="${indice}">Rever questão ${indice + 1}</button></li>`).join("")}</ol>
+        <p class="contagem-pixels">Aqui você vê apenas o resultado da Fase 5.</p>
         <div class="acoes-principais"><button id="reiniciar-fase5" class="botao-secundario" type="button">Refazer avaliação</button>
         <button id="inicio-resultado-fase5" class="botao-principal" type="button">Voltar ao início</button></div></section>`;
     app.querySelectorAll("[data-rever-questao-fase5]").forEach(botao => botao.addEventListener("click", () => mostrarQuestaoFase5(Number(botao.dataset.reverQuestaoFase5))));

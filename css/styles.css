@@ -895,3 +895,42 @@ h1 .destaque-titulo { font-style: normal; color: #a72b66; }
         clip-path: inset(50%);
     }
 }
+
+/* Resumo das quatro fases de prática */
+.fim-pratica { max-width: 680px; }
+.progresso-pratica {
+    list-style: none;
+    padding: 6px 20px;
+    margin: 22px auto;
+    width: min(100%, 560px);
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px #c1e7df;
+}
+.progresso-pratica li {
+    display: grid;
+    grid-template-columns: auto 1fr auto 1.5fr;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+}
+.progresso-pratica li + li { border-top: 1px solid #dee8ee; }
+.progresso-pratica li:first-child { --tom: #134c76; --fundo: #d7edf9; }
+.progresso-pratica li:nth-child(2) { --tom: #146555; --fundo: #d5f4e9; }
+.progresso-pratica li:nth-child(3) { --tom: #795100; --fundo: #ffedb3; }
+.progresso-pratica li:nth-child(4) { --tom: #96351c; --fundo: #ffe0d3; }
+.progresso-pratica strong { background: var(--fundo); color: var(--tom); padding: 5px 14px; border-radius: 10px; }
+.pontos-tarefas { display: flex; justify-content: center; gap: 6px; color: var(--tom); }
+.ponto-tarefa { width: 15px; height: 15px; border: 2px solid; border-radius: 50%; }
+.ponto-tarefa.feito { background: currentColor; }
+.estado-etapa { text-align: right; font-weight: 600; }
+.lembrete-pixels { max-width: 480px; margin: 26px auto 0; line-height: 1.5; }
+.lembrete-pixels strong { display: block; color: #38296a; }
+@media (max-width: 500px) {
+    .progresso-pratica { padding: 4px 12px; margin: 16px auto; }
+    .progresso-pratica li { grid-template-columns: auto 1fr auto; gap: 3px 8px; padding: 9px 0; }
+    .progresso-pratica strong { grid-row: span 2; padding-inline: 9px; }
+    .estado-etapa { grid-column: 2 / -1; font-size: .9rem; }
+    .fim-pratica .acoes-principais .botao-principal { flex-basis: 100%; }
+    .fim-pratica .acoes-principais .botao-secundario { flex: 1 1 auto; padding-inline: 10px; }
+}

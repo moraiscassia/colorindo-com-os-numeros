@@ -162,16 +162,39 @@ function mostrarConclusaoQuatroFases() {
     const fases = [estadosFase1, estadosFase2, estadosFase3, estadosFase4];
     const fasePendente = fases.findIndex((tarefas) => tarefas.some((tarefa) => !tarefa.concluido));
     const concluiuTudo = fasePendente === -1;
-    const titulo = concluiuTudo ? "Você concluiu as quatro primeiras fases!" : "Confira seu progresso";
-    const resumo = concluiuTudo ? "Fases 1 a 4 concluídas" : "Ainda há tarefas para concluir";
-    const descricao = concluiuTudo
-        ? "Você percorreu as quatro primeiras fases. Agora aplique o que praticou na avaliação final."
-        : "Você chegou ao encerramento da Fase 4. Retome as tarefas pendentes para completar as quatro fases.";
-    const progresso = concluiuTudo ? "" : `<ul>${fases.map((tarefas, indice) => {
-        const concluidas = tarefas.filter((tarefa) => tarefa.concluido).length;
-        return `<li>Fase ${indice + 1}: ${concluidas} de ${tarefas.length} tarefas concluídas.</li>`;
-    }).join("")}</ul>`;
-    app.innerHTML = `<section class="tela-inicial" aria-labelledby="titulo-conclusao-quatro"><p class="projeto">${resumo}</p><h1 id="titulo-conclusao-quatro">${titulo}</h1><p class="apresentacao">${descricao}</p>${progresso}${criarCartaoAprendizagem("O que a atividade trabalha", "Imagens podem ser representadas por instruções", "Cada sequência resume uma linha de pixels. Esse é um exemplo de como computadores armazenam e interpretam informações visuais.")}<div class="acoes-principais">${concluiuTudo ? '<button id="avaliacao-final" class="botao-principal" type="button">Ir para a Fase 5</button>' : '<button id="retomar-tarefas" class="botao-principal" type="button">Retomar tarefas pendentes</button>'}<button id="rever-fase4" class="botao-secundario" type="button">Rever Fase 4</button><button id="voltar-inicio-final" class="botao-principal" type="button">Voltar ao início</button></div></section>`;
+    const total = fases.flat().length;
+    const feitas = fases.flat().filter(tarefa => tarefa.concluido).length;
+    const progresso = fases.map((tarefas, indice) => {
+        const quantidade = tarefas.filter(tarefa => tarefa.concluido).length;
+        const completa = quantidade === tarefas.length;
+        const pontos = tarefas.map(tarefa =>
+            '<span class="ponto-tarefa' + (tarefa.concluido ? ' feito' : '') + '"></span>'
+        ).join("");
+        return `<li>
+            <strong>Fase ${indice + 1}</strong>
+            <span class="pontos-tarefas" aria-hidden="true">${pontos}</span>
+            <span>${quantidade} de ${tarefas.length}</span>
+            <span class="estado-etapa">${completa ? "✓ Concluída" : quantidade ? "Em andamento" : "Por fazer"}</span>
+        </li>`;
+    }).join("");
+
+    app.innerHTML = `
+        <section class="tela-inicial fim-pratica" aria-labelledby="titulo-conclusao-quatro">
+            <p class="projeto">Fases 1 a 4</p>
+            <h1 id="titulo-conclusao-quatro">${concluiuTudo ? "Você completou as quatro fases!" : "Veja como você está indo!"}</h1>
+            <p class="apresentacao">Você completou ${feitas} de ${total} tarefas.
+                ${concluiuTudo ? "Agora é hora da avaliação." : "Vamos continuar?"}</p>
+            <ul class="progresso-pratica" aria-label="Tarefas concluídas por fase">${progresso}</ul>
+            <div class="acoes-principais">
+                ${concluiuTudo
+                    ? '<button id="avaliacao-final" class="botao-principal" type="button">Ir para a Fase 5</button>'
+                    : '<button id="retomar-tarefas" class="botao-principal" type="button">Continuar na Fase ' + (fasePendente + 1) + '</button>'}
+                <button id="rever-fase4" class="botao-secundario" type="button">Rever Fase 4</button>
+                <button id="voltar-inicio-final" class="botao-secundario" type="button">Voltar ao início</button>
+            </div>
+            <p class="lembrete-pixels"><strong>Como o desenho vira código?</strong>
+                A letra indica a cor. O número diz quantos quadradinhos dessa cor vêm juntos.</p>
+        </section>`;
     if (!concluiuTudo) {
         document.querySelector("#retomar-tarefas").addEventListener("click", () => {
             const tarefaPendente = fases[fasePendente].findIndex((tarefa) => !tarefa.concluido);

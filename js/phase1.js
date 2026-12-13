@@ -318,10 +318,10 @@ function mostrarConclusaoFase1() {
         <section class="tela-inicial" aria-labelledby="titulo-conclusao-fase1">
             <p class="projeto">Fase 1 concluída</p>
             <h1 id="titulo-conclusao-fase1">Da imagem ao código</h1>
-            <p class="apresentacao">Você representou imagens usando sequências. Agora é a vez de usar as sequências para formar imagens.</p>
+            <p class="apresentacao">Você escreveu o código dos desenhos. Agora vai usar um código para pintar uma imagem!</p>
             <div class="acoes-principais">
-                <button id="botao-rever-fase1" class="botao-secundario" type="button">Rever minha inicial</button>
                 <button id="botao-iniciar-fase2" class="botao-principal" type="button">Iniciar Fase 2</button>
+                <button id="botao-rever-fase1" class="botao-secundario" type="button">Rever minha inicial</button>
             </div>
         </section>
     `;
